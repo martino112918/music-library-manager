@@ -30,7 +30,7 @@ def move(folders: list[str]):
     Move file from the download source to a given folder.
     Example of usage:
 
-        ANALYZED_FOLDER="my_folder" python -m manage.py move -f folder_1 -f folder_2
+        ANALYZED_FOLDER="my_folder" python -m src/manage.py move -f folder_1 -f folder_2
 
     Be carefull it will delete the empty folders at the end of the operation
     """
@@ -56,7 +56,7 @@ def extract_feature_command():
         - chroma stft
         - harmonic ratio
     Example of usage:
-        ANALYZED_FOLDER="my_folder" python -m manage.py extract-feature
+        ANALYZED_FOLDER="my_folder" python -m src/manage.py extract-feature
     """
     analyzed_folder = os.getenv("ANALYZED_FOLDER")
     music_paths = os.listdir(analyzed_folder)
@@ -148,7 +148,7 @@ def find_cluster_command(folder: str, file: str, cluster_number: int):
     It store the clusters and the cluster centers in two csv in the folder you give as argument
     (default value are set)
     Example of usage:
-        python -m manage.py find-cluster -n 10
+        python -m src/manage.py find-cluster -n 10
     """
     find_cluster(cluster_number, file, folder)
 
@@ -166,7 +166,7 @@ def setup_folders_command(folder: str):
     """
     Create a folder "music_lib" with all you clusters defined as txt files. Don't move your file for real
     Example of usage:
-        python -m manage.py setup-folders
+        python -m src/manage.py setup-folders
     """
     setup_folders(folder)
 
@@ -185,7 +185,7 @@ def setup_feature_weight_command(folder: str):
     Create a new csv with weighted music feature. Some features are in more than one dimension so we need to
     setup weight to normalize every feature
     Example of usage:
-        python -m manage.py setup-feature-weight
+        python -m src/manage.py setup-feature-weight
     """
     setup_feature_weight(folder)
 
@@ -203,7 +203,7 @@ def display_cluster_command(folder: str):
     """
     Display a visualisation of every clusters on a chart.
     Example of usage:
-        python -m manage.py display-clusters
+        python -m src/manage.py display-clusters
     """
     display_cluster(folder)
 

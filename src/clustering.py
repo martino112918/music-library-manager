@@ -32,16 +32,17 @@ def find_cluster(n: int, file: str, folder: str):
     print("Center saved in 'cluster_centers.csv'")
 
 
+WEIGHT_CONFIG = {
+    "rhythm": 1.5,
+    "energy": 1.0,
+    "texture": 0.7,
+    "harmony": 0.3,
+}
+
+
 def setup_feature_weight(folder: str):
     import numpy as np
     from sklearn.preprocessing import StandardScaler
-
-    weights = {
-        "rhythm": 1.5,
-        "energy": 1.0,
-        "texture": 0.7,
-        "harmony": 0.3,
-    }
 
     df = pd.read_csv(os.path.join(folder, "music_features.csv"))
     file_names = df["file_name"]
@@ -66,7 +67,7 @@ def setup_feature_weight(folder: str):
         X_scaled = scaler.fit_transform(X)
         X_scaled /= np.sqrt(X_scaled.shape[1])
 
-        X_scaled *= weights[name]
+        X_scaled *= WEIGHT_CONFIG[name]
 
         scaled_blocks[name] = X_scaled
 
