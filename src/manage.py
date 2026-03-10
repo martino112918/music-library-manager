@@ -1,10 +1,8 @@
 import csv
 import os
-from typing import Required
 
 import click
 import pandas as pd
-from _typeshed import StrPath
 from tqdm import tqdm
 
 from clustering import (
@@ -24,7 +22,7 @@ def cli():
 
 
 @cli.command("move")
-@click.option("-f", multiple=True, type=str)
+@click.option("-f", "--folders", multiple=True, type=str)
 def move(folders: list[str]):
     """
     Move file from the download source to a given folder.
